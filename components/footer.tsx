@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { Zap, Github, Twitter } from "lucide-react"
 
 export function Footer() {
@@ -15,15 +16,15 @@ export function Footer() {
 
           {/* Links */}
           <div className="flex gap-6 font-mono text-sm text-muted-foreground">
-            <a href="#" className="transition-colors hover:text-neon-cyan">
+            <Link href="/privacy" className="transition-colors hover:text-neon-cyan">
               隐私政策
-            </a>
-            <a href="#" className="transition-colors hover:text-neon-cyan">
+            </Link>
+            <Link href="/terms" className="transition-colors hover:text-neon-cyan">
               服务条款
-            </a>
-            <a href="#" className="transition-colors hover:text-neon-cyan">
+            </Link>
+            <Link href="/support" className="transition-colors hover:text-neon-cyan">
               技术支持
-            </a>
+            </Link>
           </div>
 
           {/* Social */}
