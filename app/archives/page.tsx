@@ -155,11 +155,13 @@ const featuredArchives = [
 ]
 
 const recentlyAccessed = [
-  { title: "义体兼容性指南 v4.2", date: "2 小时前", type: "doc" },
+  { title: "钢铁寡妇陈薇薇传奇档案", date: "1 小时前", type: "personnel" },
+  { title: "荒坂塔核爆事件调查报告", date: "3 小时前", type: "history" },
   { title: "荒坂集团企业架构分析", date: "5 小时前", type: "data" },
-  { title: "第三区治安报告 Q4", date: "1 天前", type: "report" },
-  { title: "神经网络接口协议规范", date: "2 天前", type: "tech" },
-  { title: "城市交通系统技术手册", date: "3 天前", type: "manual" },
+  { title: "2045年大瘟疫始末", date: "1 天前", type: "history" },
+  { title: "港口失踪案相关档案", date: "1 天前", type: "report" },
+  { title: "漩涡帮内战情报汇总", date: "2 天前", type: "gang" },
+  { title: "黑墙穿越者最后信息", date: "2 天前", type: "classified" },
 ]
 
 const personnelFiles = [
@@ -183,6 +185,27 @@ const personnelFiles = [
     status: "活跃",
     threat: "中",
     image: "/cyberpunk-fixer-woman-bar-owner.jpg",
+  },
+  {
+    name: "陈薇薇「钢铁寡妇」",
+    role: "传奇佣兵 / 独行侠",
+    status: "活跃",
+    threat: "高",
+    image: "/team-hacker-female-with-neon-cyan-highlights.jpg",
+  },
+  {
+    name: "Viktor Vektor",
+    role: "地下义体医生",
+    status: "活跃",
+    threat: "低",
+    image: "/cyberpunk-male-reporter-avatar.jpg",
+  },
+  {
+    name: "Adam Smasher",
+    role: "荒坂首席安保官",
+    status: "活跃",
+    threat: "极高",
+    image: "/cyberpunk-security-logo.jpg",
   },
 ]
 
