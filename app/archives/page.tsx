@@ -166,6 +166,7 @@ const recentlyAccessed = [
 
 const personnelFiles = [
   {
+    id: 1,
     name: "Johnny Silverhand",
     role: "传奇摇滚客 / 反抗者",
     status: "已故 (数据残留)",
@@ -173,6 +174,7 @@ const personnelFiles = [
     image: "/cyberpunk-rocker-male-silver-hair.jpg",
   },
   {
+    id: 2,
     name: "Saburo Arasaka",
     role: "荒坂集团 CEO",
     status: "活跃",
@@ -180,6 +182,7 @@ const personnelFiles = [
     image: "/cyberpunk-japanese-old-businessman.jpg",
   },
   {
+    id: 3,
     name: "Rogue Amendiares",
     role: "来世酒吧老板 / 掮客",
     status: "活跃",
@@ -187,6 +190,7 @@ const personnelFiles = [
     image: "/cyberpunk-fixer-woman-bar-owner.jpg",
   },
   {
+    id: 6,
     name: "陈薇薇「钢铁寡妇」",
     role: "传奇佣兵 / 独行侠",
     status: "活跃",
@@ -194,6 +198,7 @@ const personnelFiles = [
     image: "/team-hacker-female-with-neon-cyan-highlights.jpg",
   },
   {
+    id: 4,
     name: "Viktor Vektor",
     role: "地下义体医生",
     status: "活跃",
@@ -201,6 +206,7 @@ const personnelFiles = [
     image: "/cyberpunk-male-reporter-avatar.jpg",
   },
   {
+    id: 5,
     name: "Adam Smasher",
     role: "荒坂首席安保官",
     status: "活跃",
@@ -515,20 +521,21 @@ export default function ArchivesPage() {
                       // 重点人物
                     </h3>
                     <div className="space-y-3">
-                      {personnelFiles.map((person, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-center gap-3 rounded-lg border border-neon-cyan/10 bg-dark-surface/30 p-2 transition-colors hover:border-neon-cyan/30"
+                      {personnelFiles.map((person) => (
+                        <Link
+                          key={person.id}
+                          href={`/archives/personnel/${person.id}`}
+                          className="group flex items-center gap-3 rounded-lg border border-neon-cyan/10 bg-dark-surface/30 p-2 transition-all hover:border-neon-cyan/30 hover:bg-neon-cyan/5"
                         >
                           <Image
                             src={person.image || "/placeholder.svg"}
                             alt={person.name}
                             width={48}
                             height={48}
-                            className="rounded-lg border border-neon-cyan/20"
+                            className="rounded-lg border border-neon-cyan/20 transition-transform group-hover:scale-105"
                           />
                           <div className="flex-1 min-w-0">
-                            <p className="font-mono text-sm font-semibold text-foreground truncate">{person.name}</p>
+                            <p className="font-mono text-sm font-semibold text-foreground truncate group-hover:text-neon-cyan transition-colors">{person.name}</p>
                             <p className="font-mono text-xs text-muted-foreground truncate">{person.role}</p>
                             <div className="mt-1 flex items-center gap-2">
                               <span
@@ -551,12 +558,15 @@ export default function ArchivesPage() {
                               </span>
                             </div>
                           </div>
-                        </div>
+                        </Link>
                       ))}
                     </div>
-                    <button className="mt-3 w-full rounded border border-neon-magenta/30 py-2 font-mono text-xs text-neon-magenta transition-colors hover:bg-neon-magenta/10">
+                    <Link 
+                      href="/archives/personnel"
+                      className="mt-3 block w-full rounded border border-neon-magenta/30 py-2 font-mono text-xs text-neon-magenta text-center transition-colors hover:bg-neon-magenta/10"
+                    >
                       查看全部人物档案
-                    </button>
+                    </Link>
                   </div>
 
                   {/* Recently Accessed */}

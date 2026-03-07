@@ -788,93 +788,108 @@ export default async function ArchiveCategoryPage({
 
               {/* Archive List */}
               <div className="space-y-6">
-                {data.items.map((item) => (
-                  <article
-                    key={item.id}
-                    className="group overflow-hidden rounded-lg border border-neon-cyan/20 bg-dark-surface/50 backdrop-blur transition-all hover:border-neon-cyan/50 hover:shadow-[0_0_30px_rgba(0,255,255,0.1)]"
-                  >
-                    <div className="flex flex-col md:flex-row">
-                      {/* Image */}
-                      <div className="relative h-48 w-full shrink-0 md:h-auto md:w-64">
-                        <Image
-                          src={item.image || "/placeholder.svg"}
-                          alt={item.title}
-                          fill
-                          className="object-cover transition-transform group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-r from-transparent to-dark-surface/80 md:bg-gradient-to-r" />
-                      </div>
+                {data.items.map((item) => {
+                  // For personnel category, make items clickable to their detail page
+                  const isPersonnel = category === "personnel"
+                  const ItemWrapper = isPersonnel ? Link : "div"
+                  const itemProps = isPersonnel ? { href: `/archives/personnel/${item.id}` } : {}
+                  
+                  return (
+                    <ItemWrapper
+                      key={item.id}
+                      {...itemProps}
+                      className={`group block overflow-hidden rounded-lg border border-neon-cyan/20 bg-dark-surface/50 backdrop-blur transition-all hover:border-neon-cyan/50 hover:shadow-[0_0_30px_rgba(0,255,255,0.1)] ${isPersonnel ? "cursor-pointer" : ""}`}
+                    >
+                      <div className="flex flex-col md:flex-row">
+                        {/* Image */}
+                        <div className="relative h-48 w-full shrink-0 md:h-auto md:w-64">
+                          <Image
+                            src={item.image || "/placeholder.svg"}
+                            alt={item.title}
+                            fill
+                            className="object-cover transition-transform group-hover:scale-105"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-dark-surface/80 md:bg-gradient-to-r" />
+                          {isPersonnel && (
+                            <div className="absolute bottom-3 right-3 rounded bg-neon-yellow/20 px-2 py-1 font-mono text-xs text-neon-yellow opacity-0 transition-opacity group-hover:opacity-100">
+                              查看传奇故事 →
+                            </div>
+                          )}
+                        </div>
 
-                      {/* Content */}
-                      <div className="flex flex-1 flex-col p-6">
-                        <div className="mb-3 flex flex-wrap items-center gap-2">
-                          <span
-                            className={`flex items-center gap-1 rounded px-2 py-0.5 font-mono text-xs ${
-                              item.classification === "公开"
-                                ? "bg-green-500/20 text-green-400"
-                                : item.classification === "限制"
-                                  ? "bg-neon-yellow/20 text-neon-yellow"
-                                  : "bg-red-500/20 text-red-400"
-                            }`}
-                          >
-                            {item.classification === "公开" ? (
-                              <Unlock className="h-3 w-3" />
-                            ) : (
-                              <Lock className="h-3 w-3" />
-                            )}
-                            {item.classification}
-                          </span>
-                          <span className="flex items-center gap-1 font-mono text-xs text-neon-yellow">
-                            <Star className="h-3 w-3 fill-neon-yellow" />
-                            {item.rating}
-                          </span>
-                          {item.tags.map((tag) => (
+                        {/* Content */}
+                        <div className="flex flex-1 flex-col p-6">
+                          <div className="mb-3 flex flex-wrap items-center gap-2">
                             <span
-                              key={tag}
-                              className="rounded bg-neon-cyan/10 px-2 py-0.5 font-mono text-xs text-neon-cyan"
+                              className={`flex items-center gap-1 rounded px-2 py-0.5 font-mono text-xs ${
+                                item.classification === "公开"
+                                  ? "bg-green-500/20 text-green-400"
+                                  : item.classification === "限制"
+                                    ? "bg-neon-yellow/20 text-neon-yellow"
+                                    : "bg-red-500/20 text-red-400"
+                              }`}
                             >
-                              {tag}
+                              {item.classification === "公开" ? (
+                                <Unlock className="h-3 w-3" />
+                              ) : (
+                                <Lock className="h-3 w-3" />
+                              )}
+                              {item.classification}
                             </span>
-                          ))}
-                        </div>
-
-                        <h3 className="mb-2 font-mono text-xl font-semibold text-foreground transition-colors group-hover:text-neon-cyan">
-                          {item.title}
-                        </h3>
-                        <p className="mb-3 font-mono text-sm text-muted-foreground">{item.description}</p>
-                        <p className="mb-4 font-mono text-sm text-muted-foreground/80 line-clamp-2">{item.content}</p>
-
-                        <div className="mt-auto flex flex-wrap items-center justify-between gap-4">
-                          <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-muted-foreground">
-                            <span className="flex items-center gap-1">
-                              <Calendar className="h-3 w-3" />
-                              {item.date}
+                            <span className="flex items-center gap-1 font-mono text-xs text-neon-yellow">
+                              <Star className="h-3 w-3 fill-neon-yellow" />
+                              {item.rating}
                             </span>
-                            <span className="flex items-center gap-1">
-                              <Eye className="h-3 w-3" />
-                              {item.views.toLocaleString()} 次访问
-                            </span>
-                            <span className="flex items-center gap-1">
-                              <Server className="h-3 w-3" />
-                              {item.size}
-                            </span>
+                            {item.tags.map((tag) => (
+                              <span
+                                key={tag}
+                                className="rounded bg-neon-cyan/10 px-2 py-0.5 font-mono text-xs text-neon-cyan"
+                              >
+                                {tag}
+                              </span>
+                            ))}
                           </div>
 
-                          <div className="flex items-center gap-2">
-                            <button className="flex items-center gap-1 rounded bg-dark-surface px-3 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:bg-neon-cyan/20 hover:text-neon-cyan">
-                              <Heart className="h-3 w-3" />
-                              收藏
-                            </button>
-                            <button className="flex items-center gap-1 rounded bg-neon-cyan/20 px-3 py-1.5 font-mono text-xs text-neon-cyan transition-colors hover:bg-neon-cyan/30">
-                              <Download className="h-3 w-3" />
-                              下载
-                            </button>
+                          <h3 className="mb-2 font-mono text-xl font-semibold text-foreground transition-colors group-hover:text-neon-cyan">
+                            {item.title}
+                          </h3>
+                          <p className="mb-3 font-mono text-sm text-muted-foreground">{item.description}</p>
+                          <p className="mb-4 font-mono text-sm text-muted-foreground/80 line-clamp-2">{item.content}</p>
+
+                          <div className="mt-auto flex flex-wrap items-center justify-between gap-4">
+                            <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-muted-foreground">
+                              <span className="flex items-center gap-1">
+                                <Calendar className="h-3 w-3" />
+                                {item.date}
+                              </span>
+                              <span className="flex items-center gap-1">
+                                <Eye className="h-3 w-3" />
+                                {item.views.toLocaleString()} 次访问
+                              </span>
+                              <span className="flex items-center gap-1">
+                                <Server className="h-3 w-3" />
+                                {item.size}
+                              </span>
+                            </div>
+
+                            {!isPersonnel && (
+                              <div className="flex items-center gap-2">
+                                <button className="flex items-center gap-1 rounded bg-dark-surface px-3 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:bg-neon-cyan/20 hover:text-neon-cyan">
+                                  <Heart className="h-3 w-3" />
+                                  收藏
+                                </button>
+                                <button className="flex items-center gap-1 rounded bg-neon-cyan/20 px-3 py-1.5 font-mono text-xs text-neon-cyan transition-colors hover:bg-neon-cyan/30">
+                                  <Download className="h-3 w-3" />
+                                  下载
+                                </button>
+                              </div>
+                            )}
                           </div>
                         </div>
                       </div>
-                    </div>
-                  </article>
-                ))}
+                    </ItemWrapper>
+                  )
+                })}
               </div>
 
               {/* Load More */}
