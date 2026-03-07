@@ -95,27 +95,57 @@ export function HeroSection() {
 
   return (
     <section className="relative flex min-h-screen items-center justify-center overflow-hidden pt-16">
+      {/* Background image with enhanced effects */}
       <div className="absolute inset-0 z-0">
-        <Image src="/cyberpunk-city-hero-bg.jpg" alt="Cyberpunk City" fill className="object-cover" priority />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/70 to-background" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-transparent to-background/80" />
+        <Image src="/cyberpunk-city-hero-bg.jpg" alt="Cyberpunk City" fill className="object-cover animate-city-pulse" priority />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/95 via-background/60 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-transparent to-background/90" />
         <div className="absolute inset-0 bg-neon-cyan/5 mix-blend-overlay" />
         <div className="absolute inset-0 bg-neon-magenta/5 mix-blend-color-dodge" />
+        {/* Scanline effect */}
+        <div className="absolute inset-0 bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.1)_50%)] bg-[length:100%_4px] opacity-20 pointer-events-none" />
+        {/* Noise overlay */}
+        <div className="absolute inset-0 noise-overlay" />
       </div>
 
+      {/* Animated background elements */}
       <div className="absolute inset-0 z-[1]">
-        <div className="absolute left-1/4 top-1/4 h-96 w-96 rounded-full bg-neon-cyan/10 blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 h-96 w-96 rounded-full bg-neon-magenta/10 blur-3xl" />
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute left-10 top-20">
+        {/* Glowing orbs */}
+        <div className="absolute left-1/4 top-1/4 h-96 w-96 rounded-full bg-neon-cyan/10 blur-3xl animate-float-slow" />
+        <div className="absolute bottom-1/4 right-1/4 h-96 w-96 rounded-full bg-neon-magenta/10 blur-3xl animate-float-slow" style={{ animationDelay: "-4s" }} />
+        <div className="absolute top-1/2 left-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neon-yellow/5 blur-3xl animate-pulse" />
+        
+        {/* Circuit decorations */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute left-10 top-20 animate-pulse" style={{ animationDelay: "0s" }}>
             <CircuitBoard className="h-32 w-32 text-neon-cyan" />
           </div>
-          <div className="absolute right-20 top-40">
+          <div className="absolute right-20 top-40 animate-pulse" style={{ animationDelay: "1s" }}>
             <CircuitBoard className="h-24 w-24 text-neon-magenta" />
           </div>
-          <div className="absolute bottom-32 left-1/3">
+          <div className="absolute bottom-32 left-1/3 animate-pulse" style={{ animationDelay: "2s" }}>
             <CircuitBoard className="h-20 w-20 text-neon-cyan" />
           </div>
+          <div className="absolute right-1/4 bottom-40 animate-pulse" style={{ animationDelay: "1.5s" }}>
+            <CircuitBoard className="h-16 w-16 text-neon-yellow" />
+          </div>
+        </div>
+
+        {/* Floating particles */}
+        <div className="absolute inset-0 overflow-hidden">
+          {[...Array(20)].map((_, i) => (
+            <div
+              key={i}
+              className="absolute h-1 w-1 rounded-full bg-neon-cyan/60"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                animation: `float-slow ${5 + Math.random() * 5}s ease-in-out infinite`,
+                animationDelay: `${Math.random() * 5}s`,
+                boxShadow: "0 0 10px rgba(0, 255, 255, 0.5)",
+              }}
+            />
+          ))}
         </div>
       </div>
 
@@ -144,40 +174,55 @@ export function HeroSection() {
           <Link href="/explore">
             <Button
               size="lg"
-              className="group animate-pulse-glow border border-neon-cyan bg-neon-cyan/10 font-mono text-neon-cyan hover:bg-neon-cyan hover:text-background"
+              className="group relative overflow-hidden border-2 border-neon-cyan bg-neon-cyan/10 font-mono text-neon-cyan transition-all duration-300 hover:bg-neon-cyan hover:text-background hover:shadow-[0_0_40px_rgba(0,255,255,0.5),inset_0_0_20px_rgba(0,255,255,0.2)]"
             >
-              探索城市
-              <ChevronRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <span className="relative z-10 flex items-center">
+                探索城市
+                <ChevronRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
+              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
             </Button>
           </Link>
           <Link href="/#features">
             <Button
               size="lg"
               variant="outline"
-              className="border-neon-magenta/50 bg-transparent font-mono text-neon-magenta hover:bg-neon-magenta/10 hover:text-neon-magenta"
+              className="group relative overflow-hidden border-2 border-neon-magenta/50 bg-transparent font-mono text-neon-magenta transition-all duration-300 hover:border-neon-magenta hover:bg-neon-magenta/10 hover:text-neon-magenta hover:shadow-[0_0_30px_rgba(255,0,255,0.3)]"
             >
-              <Terminal className="mr-2 h-4 w-4" />
-              了解更多
+              <span className="relative z-10 flex items-center">
+                <Terminal className="mr-2 h-4 w-4" />
+                了解更多
+              </span>
+              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-neon-magenta/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
             </Button>
           </Link>
         </div>
 
         <div className="mx-auto mt-16 max-w-2xl">
-          <div className="mx-auto w-[600px] max-w-full overflow-hidden rounded-lg border border-neon-cyan/30 bg-dark-surface/80 shadow-[0_0_30px_rgba(0,255,255,0.1)] backdrop-blur">
-            <div className="flex items-center gap-2 border-b border-neon-cyan/20 px-4 py-2">
-              <div className="h-3 w-3 rounded-full bg-red-500/70" />
-              <div className="h-3 w-3 rounded-full bg-neon-yellow/70" />
-              <div className="h-3 w-3 rounded-full bg-green-500/70" />
-              <span className="ml-2 font-mono text-xs text-muted-foreground">NEXUS 城市信息终端 v3.2.1</span>
-              <div className="ml-auto flex items-center gap-3">
-                <span className="flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-500" />
+          <div className="group mx-auto w-[600px] max-w-full overflow-hidden rounded-lg border border-neon-cyan/30 bg-dark-surface/90 shadow-[0_0_30px_rgba(0,255,255,0.1)] backdrop-blur-xl transition-all duration-500 hover:border-neon-cyan/50 hover:shadow-[0_0_50px_rgba(0,255,255,0.2)]">
+            {/* Terminal header with enhanced styling */}
+            <div className="relative flex items-center gap-2 border-b border-neon-cyan/20 bg-gradient-to-r from-neon-cyan/5 to-transparent px-4 py-3">
+              {/* Window controls */}
+              <div className="flex gap-2">
+                <div className="h-3 w-3 rounded-full bg-red-500/70 shadow-[0_0_5px_rgba(255,0,0,0.5)] transition-all hover:bg-red-500 hover:shadow-[0_0_10px_rgba(255,0,0,0.8)]" />
+                <div className="h-3 w-3 rounded-full bg-neon-yellow/70 shadow-[0_0_5px_rgba(255,255,0,0.3)] transition-all hover:bg-neon-yellow hover:shadow-[0_0_10px_rgba(255,255,0,0.6)]" />
+                <div className="h-3 w-3 rounded-full bg-green-500/70 shadow-[0_0_5px_rgba(0,255,0,0.3)] transition-all hover:bg-green-500 hover:shadow-[0_0_10px_rgba(0,255,0,0.6)]" />
+              </div>
+              <span className="ml-3 font-mono text-xs text-muted-foreground">NEXUS 城市信息终端 v3.2.1</span>
+              <div className="ml-auto flex items-center gap-4">
+                <span className="flex items-center gap-1.5">
+                  <span className="relative h-2 w-2">
+                    <span className="absolute inset-0 animate-ping rounded-full bg-green-500/50" />
+                    <span className="relative block h-2 w-2 rounded-full bg-green-500" />
+                  </span>
                   <span className="font-mono text-[10px] text-green-500">在线</span>
                 </span>
-                <span className="min-w-[80px] font-mono text-[10px] text-muted-foreground">
-                  PKT: <span className="text-neon-cyan">{dataPackets.toLocaleString()}</span>
+                <span className="min-w-[90px] font-mono text-[10px] text-muted-foreground">
+                  PKT: <span className="tabular-nums text-neon-cyan">{dataPackets.toLocaleString()}</span>
                 </span>
               </div>
+              {/* Decorative line */}
+              <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-neon-cyan/50 to-transparent" />
             </div>
             <div className="p-4 font-mono text-sm text-left">
               <p className="text-muted-foreground">
