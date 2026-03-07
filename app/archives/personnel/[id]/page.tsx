@@ -23,7 +23,7 @@ import {
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { use } from "react"
+import { useParams } from "next/navigation"
 
 // Extended personnel data with full stories
 const personnelData: Record<string, {
@@ -539,8 +539,9 @@ function getThreatColor(threat: string) {
   }
 }
 
-export default function PersonnelDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = use(params)
+export default function PersonnelDetailPage() {
+  const params = useParams()
+  const id = params.id as string
   const person = personnelData[id]
 
   if (!person) {
