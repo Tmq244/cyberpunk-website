@@ -136,16 +136,30 @@ const features = [
 
 export function FeaturesSection() {
   const [selectedFeature, setSelectedFeature] = useState<(typeof features)[0] | null>(null)
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
 
   return (
-    <section id="features" className="relative py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="features" className="relative py-24 overflow-hidden">
+      {/* Background effects */}
+      <div className="absolute inset-0">
+        <div className="absolute left-0 top-1/4 h-96 w-96 rounded-full bg-neon-cyan/5 blur-3xl" />
+        <div className="absolute right-0 bottom-1/4 h-96 w-96 rounded-full bg-neon-magenta/5 blur-3xl" />
+        <div className="absolute inset-0 cyber-grid" />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-16 text-center">
-          <p className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-neon-magenta">// CORE_SYSTEMS</p>
-          <h2 className="font-mono text-3xl font-bold text-foreground sm:text-4xl">
+          <p className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-neon-magenta animate-pulse">// CORE_SYSTEMS</p>
+          <h2 className="font-mono text-3xl font-bold text-foreground sm:text-5xl">
             核心<span className="text-neon-cyan text-glow-cyan">技术</span>
           </h2>
           <p className="mt-4 font-mono text-muted-foreground">驱动未来的六大核心系统 · 点击查看详细档案</p>
+          {/* Decorative line */}
+          <div className="mx-auto mt-6 flex items-center justify-center gap-2">
+            <div className="h-[1px] w-12 bg-gradient-to-r from-transparent to-neon-cyan" />
+            <div className="h-2 w-2 rotate-45 border border-neon-cyan bg-neon-cyan/20" />
+            <div className="h-[1px] w-12 bg-gradient-to-l from-transparent to-neon-cyan" />
+          </div>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -153,28 +167,38 @@ export function FeaturesSection() {
             <Card
               key={index}
               onClick={() => setSelectedFeature(feature)}
+              onMouseEnter={() => setHoveredIndex(index)}
+              onMouseLeave={() => setHoveredIndex(null)}
               className={cn(
-                "group relative cursor-pointer overflow-hidden bg-card/50 backdrop-blur transition-all duration-300",
+                "group relative cursor-pointer overflow-hidden bg-card/50 backdrop-blur transition-all duration-500 card-lift",
                 feature.color === "cyan"
-                  ? "border-neon-cyan/20 hover:border-neon-cyan/60 hover:shadow-[0_0_30px_rgba(0,255,255,0.15)]"
-                  : "border-neon-magenta/20 hover:border-neon-magenta/60 hover:shadow-[0_0_30px_rgba(255,0,255,0.15)]",
+                  ? "border-neon-cyan/20 hover:border-neon-cyan/60 hover:shadow-[0_0_40px_rgba(0,255,255,0.2)]"
+                  : "border-neon-magenta/20 hover:border-neon-magenta/60 hover:shadow-[0_0_40px_rgba(255,0,255,0.2)]",
               )}
+              style={{
+                animationDelay: `${index * 100}ms`,
+              }}
             >
+              {/* Shimmer effect on hover */}
+              <div className={cn(
+                "absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/5 to-transparent transition-transform duration-1000 group-hover:translate-x-full",
+              )} />
+              
               {/* Corner decorations */}
               <div
                 className={cn(
-                  "absolute right-0 top-0 h-6 w-6 border-r border-t transition-colors",
+                  "absolute right-0 top-0 h-8 w-8 border-r-2 border-t-2 transition-all duration-300",
                   feature.color === "cyan"
-                    ? "border-neon-cyan/30 group-hover:border-neon-cyan"
-                    : "border-neon-magenta/30 group-hover:border-neon-magenta",
+                    ? "border-neon-cyan/30 group-hover:border-neon-cyan group-hover:h-10 group-hover:w-10"
+                    : "border-neon-magenta/30 group-hover:border-neon-magenta group-hover:h-10 group-hover:w-10",
                 )}
               />
               <div
                 className={cn(
-                  "absolute bottom-0 left-0 h-6 w-6 border-b border-l transition-colors",
+                  "absolute bottom-0 left-0 h-8 w-8 border-b-2 border-l-2 transition-all duration-300",
                   feature.color === "cyan"
-                    ? "border-neon-cyan/30 group-hover:border-neon-cyan"
-                    : "border-neon-magenta/30 group-hover:border-neon-magenta",
+                    ? "border-neon-cyan/30 group-hover:border-neon-cyan group-hover:h-10 group-hover:w-10"
+                    : "border-neon-magenta/30 group-hover:border-neon-magenta group-hover:h-10 group-hover:w-10",
                 )}
               />
 
