@@ -2,7 +2,9 @@
 
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
+import { ScanlineOverlay } from "@/components/scanline-overlay"
 import { Scale, FileCheck, Ban, Zap, CreditCard, ShieldAlert, Gavel, AlertCircle } from "lucide-react"
+import Image from "next/image"
 
 const sections = [
   {
@@ -87,10 +89,24 @@ const sections = [
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
+    <div className="relative min-h-screen overflow-hidden">
+      {/* Background Image */}
+      <div className="fixed inset-0 z-0">
+        <Image
+          src="/cyberpunk-city-wide-bg.jpg"
+          alt="City Background"
+          fill
+          className="object-cover opacity-15"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/95 to-background" />
+      </div>
 
-      <main className="container mx-auto px-4 pt-24 pb-16">
+      <div className="relative z-10">
+        <ScanlineOverlay />
+        <Navbar />
+
+        <main className="container mx-auto px-4 pt-24 pb-16">
         {/* Header */}
         <div className="mb-12 text-center">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-neon-yellow/30 bg-neon-yellow/10 px-4 py-1.5">
@@ -157,9 +173,10 @@ export default function TermsPage() {
             </p>
           </div>
         </div>
-      </main>
+        </main>
 
-      <Footer />
+        <Footer />
+      </div>
     </div>
   )
 }

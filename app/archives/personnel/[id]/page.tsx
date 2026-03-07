@@ -553,23 +553,35 @@ export default function PersonnelDetailPage() {
     .filter(Boolean)
 
   return (
-    <main className="min-h-screen bg-dark-bg text-foreground">
-      <ScanlineOverlay />
-      <Navbar />
+    <main className="relative min-h-screen overflow-hidden">
+      {/* Fixed Background */}
+      <div className="fixed inset-0 z-0">
+        <Image
+          src="/cyberpunk-city-wide-bg.jpg"
+          alt="City Background"
+          fill
+          className="object-cover opacity-15"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/95 to-background" />
+      </div>
 
-      {/* Hero Section */}
-      <section className="relative min-h-[60vh] overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src={person.coverImage}
-            alt={person.name}
-            fill
-            className="object-cover opacity-40"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-dark-bg via-dark-bg/80 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-dark-bg/80 to-transparent" />
-        </div>
+      <div className="relative z-10">
+        <ScanlineOverlay />
+        <Navbar />
+
+        {/* Hero Section */}
+        <section className="relative min-h-[60vh] overflow-hidden">
+          <div className="absolute inset-0">
+            <Image
+              src={person.coverImage}
+              alt={person.name}
+              fill
+              className="object-cover opacity-40"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-background/80 to-transparent" />
+          </div>
 
         <div className="container relative mx-auto px-4 pb-12 pt-32">
           {/* Back Button */}
@@ -820,9 +832,10 @@ export default function PersonnelDetailPage() {
             </div>
           </div>
         </div>
-      </section>
+        </section>
 
-      <Footer />
+        <Footer />
+      </div>
     </main>
   )
 }

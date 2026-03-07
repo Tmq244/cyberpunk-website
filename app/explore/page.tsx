@@ -818,7 +818,18 @@ export default function ExplorePage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background relative overflow-hidden">
+      {/* Background Image */}
+      <div className="fixed inset-0 z-0">
+        <Image
+          src="/cyberpunk-city-map-top-view-neon-grid-dark.jpg"
+          alt="City Map Background"
+          fill
+          className="object-cover opacity-15"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/90 to-background" />
+      </div>
       <div className="pointer-events-none fixed inset-0 z-50 bg-scanlines opacity-20" />
 
       {/* 区域详情弹窗 */}
