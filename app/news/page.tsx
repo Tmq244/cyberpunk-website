@@ -259,11 +259,41 @@ const categories = [
 ]
 
 const trendingTopics = [
-  { tag: "#神经链路4.0", posts: 12453 },
-  { tag: "#义体黑市", posts: 8921 },
-  { tag: "#第七区能源", posts: 6543 },
-  { tag: "#赛博艺术展", posts: 4532 },
-  { tag: "#ICE病毒预警", posts: 3876 },
+  { 
+    id: "neural-link-4", 
+    tag: "#神经链路4.0", 
+    posts: 12453,
+    image: "/cyberpunk-neural-interface-device-with-cyan-glow.jpg",
+    relatedNews: [1, 6]
+  },
+  { 
+    id: "cyberware-blackmarket", 
+    tag: "#义体黑市", 
+    posts: 8921,
+    image: "/cyberpunk-cyborg-arm-modification.jpg",
+    relatedNews: [10, 12]
+  },
+  { 
+    id: "district7-energy", 
+    tag: "#第七区能源", 
+    posts: 6543,
+    image: "/futuristic-data-center-with-glowing-servers-and-bl.jpg",
+    relatedNews: [2, 8]
+  },
+  { 
+    id: "cyber-art-expo", 
+    tag: "#赛博艺术展", 
+    posts: 4532,
+    image: "/cyberpunk-digital-art-exhibition.jpg",
+    relatedNews: [5, 15]
+  },
+  { 
+    id: "ice-virus-alert", 
+    tag: "#ICE病毒预警", 
+    posts: 3876,
+    image: "/cyberpunk-virtual-reality-digital-world-with-neon-.jpg",
+    relatedNews: [3, 13]
+  },
 ]
 
 const liveUpdates = [
@@ -368,16 +398,31 @@ export default function NewsPage() {
 
                 <div className="rounded-lg border border-neon-magenta/20 bg-dark-surface/50 p-4 backdrop-blur">
                   <h3 className="mb-4 font-mono text-sm font-semibold text-neon-magenta">// 热门话题</h3>
-                  <div className="space-y-3">
-                    {trendingTopics.map((topic, idx) => (
-                      <div key={idx} className="flex items-center justify-between">
-                        <span className="font-mono text-sm text-neon-cyan hover:underline cursor-pointer">
-                          {topic.tag}
-                        </span>
-                        <span className="font-mono text-xs text-muted-foreground">
-                          {topic.posts.toLocaleString()} 讨论
-                        </span>
-                      </div>
+                  <div className="space-y-2">
+                    {trendingTopics.map((topic) => (
+                      <Link 
+                        key={topic.id} 
+                        href={`/news/topic/${topic.id}`}
+                        className="group flex items-center gap-3 rounded-lg p-2 transition-all hover:bg-neon-magenta/10"
+                      >
+                        <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded">
+                          <Image
+                            src={topic.image}
+                            alt={topic.tag}
+                            fill
+                            className="object-cover transition-transform group-hover:scale-110"
+                          />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <span className="block font-mono text-sm text-neon-cyan group-hover:text-neon-magenta transition-colors truncate">
+                            {topic.tag}
+                          </span>
+                          <span className="font-mono text-xs text-muted-foreground">
+                            {topic.posts.toLocaleString()} 讨论
+                          </span>
+                        </div>
+                        <ChevronRight className="h-4 w-4 text-muted-foreground opacity-0 transition-all group-hover:opacity-100 group-hover:text-neon-magenta" />
+                      </Link>
                     ))}
                   </div>
                 </div>
